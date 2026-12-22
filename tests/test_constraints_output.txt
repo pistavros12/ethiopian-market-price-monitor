@@ -1,0 +1,27 @@
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+--- TEST 1: negative price must be rejected ---
+psql:tests/test_constraints.sql:22: ERROR:  new row for relation "price_observation" violates check constraint "price_observation_price_check"
+DETAIL:  Failing row contains (2, 2025-02-15, 475, 55, 100 KG, actual, Retail, ETB, -5.00, null, null, f).
+--- TEST 2: duplicate observation must be rejected ---
+psql:tests/test_constraints.sql:28: ERROR:  duplicate key value violates unique constraint "uq_observation"
+DETAIL:  Key (obs_date, market_id, commodity_id, unit, priceflag, pricetype, currency)=(2025-01-15, 475, 55, 100 KG, actual, Retail, ETB) already exists.
+--- TEST 3: unknown market must be rejected ---
+psql:tests/test_constraints.sql:34: ERROR:  insert or update on table "price_observation" violates foreign key constraint "price_observation_market_id_fkey"
+DETAIL:  Key (market_id)=(99999) is not present in table "market".
+--- TEST 4: a resolved case with no decision must be rejected ---
+psql:tests/test_constraints.sql:40: ERROR:  new row for relation "review_case" violates check constraint "ck_resolution"
+DETAIL:  Failing row contains (1, 1, resolved, normal, test, rebecca, 2026-12-21 22:47:25.13864+03, null, null, null, null).
+--- TEST 5: bad priority value must be rejected ---
+psql:tests/test_constraints.sql:46: ERROR:  new row for relation "review_case" violates check constraint "ck_priority"
+DETAIL:  Failing row contains (2, 1, open, urgent, test, rebecca, 2026-12-21 22:47:25.140754+03, null, null, null, null).
+--- TEST 6: two open cases on the same observation must be rejected ---
+INSERT 0 1
+psql:tests/test_constraints.sql:54: ERROR:  duplicate key value violates unique constraint "ux_one_open_case"
+DETAIL:  Key (observation_id)=(1) already exists.
+--- cleanup ---
+DELETE 1
+DELETE 1
+DELETE 1
+DELETE 1

@@ -1,0 +1,12 @@
+# passwords and settings
+.env
+*.env
+
+# python
+__pycache__/
+*.pyc
+venv/
+
+# database dumps and the course CSV files
+*.dump
+data/*.csv
