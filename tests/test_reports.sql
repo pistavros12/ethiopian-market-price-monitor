@@ -39,11 +39,12 @@ BEGIN
            'excluded months are wrong';
 
     -- March to May jumps a lot, but April is missing, so nothing is reported
-    ASSERT (SELECT count(*) FROM large_changes(1,'100 KG',475,'2025-01-01','2025-12-01')) = 0,
+    -- (20 is passed here so the small made-up steps are not counted)
+    ASSERT (SELECT count(*) FROM large_changes(1,'100 KG',475,'2025-01-01','2025-12-01',20)) = 0,
            'compared across a gap';
 
     -- Robe Jan to Feb is +30%
-    ASSERT (SELECT change_percent FROM large_changes(1,'100 KG',483,'2025-01-01','2025-12-01')) = 30.00,
+    ASSERT (SELECT change_percent FROM large_changes(1,'100 KG',483,'2025-01-01','2025-12-01',20)) = 30.00,
            'large change is wrong';
 
     RAISE NOTICE 'All report tests passed';

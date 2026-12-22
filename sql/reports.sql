@@ -58,10 +58,10 @@ $$;
 
 
 -- REPORT 3: large changes between two calendar months in a row.
--- p_threshold is in percent. Our group uses 20.
+-- p_threshold is in percent. Our group uses 8.5.
 CREATE OR REPLACE FUNCTION large_changes(
     p_commodity int, p_unit text, p_market int,
-    p_start date, p_end date, p_threshold numeric DEFAULT 20)
+    p_start date, p_end date, p_threshold numeric DEFAULT 8.5)
 RETURNS TABLE (prev_month date, month date, prev_price numeric, price numeric,
                change numeric, change_percent numeric,
                prev_ids bigint[], ids bigint[])
