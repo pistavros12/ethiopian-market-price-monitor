@@ -28,6 +28,8 @@ Expected output includes `All report tests passed`.
 
 **Tests:** [tests/test_report1.sql](tests/test_report1.sql) and [tests/test_import_and_cli.py](tests/test_import_and_cli.py)
 
+**Report section:** [docs/eba_report.md](docs/eba_report.md)
+
 Run from the project folder (after creating the database and copying `.env.example` to `.env` or exporting `PG*` vars):
 
     psql -d market_price_monitor -v ON_ERROR_STOP=1 -f sql/schema.sql -f sql/report1_price_history.sql -f sql/reports.sql
