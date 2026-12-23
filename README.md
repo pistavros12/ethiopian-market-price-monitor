@@ -16,6 +16,18 @@ Run from the project folder:
 
 Expected output includes `All report tests passed`.
 
+## Fenet: roles, performance, recovery and coverage
+
+**Database contribution:** [sql/01_roles.sql](sql/01_roles.sql), [sql/02_monthly_view.sql](sql/02_monthly_view.sql), [python/coverage.py](python/coverage.py)
+
+**Test:** [tests/05_test_permissions.sql](tests/05_test_permissions.sql)
+
+Run from the project folder, after `sql/schema.sql`, `sql/reports.sql` and `sql/01_roles.sql`:
+
+    psql -U postgres -d market_price_monitor -f tests/05_test_permissions.sql
+
+Expected output: seven PASS lines.
+
 ## Eba: Data import, Python CLI, and Report 1
 
 **Database contribution:** [sql/report1_price_history.sql](sql/report1_price_history.sql)
@@ -23,8 +35,8 @@ Expected output includes `All report tests passed`.
 
 **Application & import:**
 - [python/db.py](python/db.py): PostgreSQL connection helper loading `.env` / `PG*` environment variables (`psycopg`).
-- [python/import_data.py](python/import_data.py): Verifies SHA-256 checksums against `data/Data_Source.txt`, converts blank optional fields to `NULL`, rejects invalid/duplicate rows into `import_reject`, and performs idempotent imports (`ON CONFLICT DO NOTHING`) that preserve existing `observation_id`s and review history.
-- [python/cli.py](python/cli.py): Interactive CLI using bound `%s` parameters only for Reports 1–4, the Group 6 rolling 3-month average, observation tracing, and the review queue.
+- [python/import_data.py](python/import_data.py): Verifies SHA-256 checksums against `data/Data_Source.txt`, converts blank optional fields to `NULL`, rejects invalid/duplicate rows into `import_reject`, performs idempotent imports (`ON CONFLICT DO NOTHING`) that preserve existing `observation_id`s and review history, and refreshes `mv_monthly_series_summary` via `refresh_monthly_summary()`.
+- [python/cli.py](python/cli.py): Interactive CLI using bound parameters only for Reports 1–4 (integrating Fenet's [python/coverage.py](python/coverage.py) for selected-region coverage), the Group 6 rolling 3-month average, observation tracing, and the review queue.
 
 **Tests:** [tests/test_report1.sql](tests/test_report1.sql) and [tests/test_import_and_cli.py](tests/test_import_and_cli.py)
 

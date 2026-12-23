@@ -166,7 +166,20 @@ def _insert_rejects(cur: psycopg.Cursor, run_id: int, rejects: list[RejectRecord
 
 
 def _refresh_monthly_summary_if_present(cur: psycopg.Cursor) -> bool:
-    """Refresh mv_monthly_series_summary when that materialized view exists."""
+    """Refresh mv_monthly_series_summary via refresh_monthly_summary() or directly."""
+    cur.execute(
+        """
+        SELECT 1
+        FROM pg_proc p
+        JOIN pg_namespace n ON n.oid = p.pronamespace
+        WHERE n.nspname = current_schema()
+          AND p.proname = 'refresh_monthly_summary'
+        """
+    )
+    if cur.fetchone():
+        cur.execute("SELECT refresh_monthly_summary()")
+        return True
+
     cur.execute(
         """
         SELECT 1

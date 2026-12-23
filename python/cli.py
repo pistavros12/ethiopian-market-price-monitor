@@ -10,6 +10,7 @@ from datetime import date
 import sys
 import psycopg
 
+import coverage
 from db import get_connection
 from import_data import (
     DEFAULT_DATA_SOURCE,
@@ -369,6 +370,30 @@ def run_report4(conn: psycopg.Connection) -> None:
     flags = [f.strip() for f in flags_raw.split(",") if f.strip()]
     if not flags:
         flags = ["actual"]
+
+    if admin1 is not None:
+        if end_month.month == 12:
+            exclusive_end = date(end_month.year + 1, 1, 1)
+        else:
+            exclusive_end = date(end_month.year, end_month.month + 1, 1)
+
+        cov_rows = coverage.coverage_report(
+            conn,
+            area=admin1,
+            commodity_id=commodity_id,
+            unit=unit,
+            pricetype=pricetype,
+            currency=currency,
+            flags=tuple(flags),
+            start=start_month.isoformat(),
+            end=exclusive_end.isoformat(),
+        )
+        print(f"\nArea: {admin1} ({pricetype}, {currency}, is_test = false)")
+        if not cov_rows:
+            print("No markets matched that region.")
+            return
+        coverage.print_coverage(cov_rows, flags=tuple(flags))
+        return
 
     rows, breakdown = queries.get_coverage_report(
         conn, commodity_id, unit, start_month, end_month, admin1, pricetype, currency, flags

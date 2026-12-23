@@ -363,7 +363,8 @@ class ImportAndCliTests(unittest.TestCase):
             [
                 # Report 3 + Group Rule, then trace result #1, decline opening a case
                 "767", "100 KG", "475", "2025-01", "2025-03", "8.5", "1", "",
-                # Report 4 (multi-flag coverage)
+                # Report 4 (selected region via Fenet's coverage.py + ALL regions)
+                "Amhara", "767", "100 KG", "2025-01", "2025-03", "Retail", "ETB", "actual",
                 "ALL", "767", "100 KG", "2025-01", "2025-03", "Retail", "ETB", "actual,aggregate",
                 # Review Queue menu: view queue, view all cases, exit
                 "1", "4", "0",
@@ -372,6 +373,7 @@ class ImportAndCliTests(unittest.TestCase):
         out2 = io.StringIO()
         with patch("builtins.input", lambda _prompt="": next(phase2_answers)), patch("sys.stdout", out2):
             cli.run_report3_and_group_rule(self.conn)
+            cli.run_report4(self.conn)
             cli.run_report4(self.conn)
             cli.run_review_queue_menu(self.conn)
         text2 = out2.getvalue()
