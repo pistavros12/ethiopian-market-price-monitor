@@ -3,8 +3,8 @@
 # Connection settings come from PGHOST, PGUSER and ~/.pgpass, not from this file.
 set -e
 
-SRC=market_price_monitor
-COPY=market_price_monitor_restore
+SRC=${1:-market_price_monitor}
+COPY=${SRC}_restore
 
 pg_dump -Fc -f backup.dump "$SRC"
 dropdb --if-exists "$COPY"
