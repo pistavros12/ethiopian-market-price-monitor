@@ -48,7 +48,6 @@
 ## Deadlines
 - Schema pushed: done
 - Module drafts merged: done
-- Integration (clean run from an empty database): ______
-- Final acceptance test: ______
-- Report and README ready: ______
-- Presentation rehearsal: ______
+- Integration (clean run from an empty database): December 24, 2026
+- Final acceptance test: December 25, 2026
+- Report and README ready: December 27,2026.
