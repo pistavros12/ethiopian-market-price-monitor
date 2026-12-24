@@ -24,59 +24,32 @@ Team: Ribka , Eba, Rebira, Bereket, Fenet.
   missing month. See docs/decisions.md.
 
 ## Requirements
-
-- PostgreSQL 16 or newer (the current release is PostgreSQL 19). The project needs
-  `psql`, `pg_dump` and `pg_restore`, and a server where you can create roles and
-  a second database.
-- Python 3.10 or newer
-- psycopg 3.3.x (current release 3.3.10): `pip install "psycopg[binary]"`
-- Graphviz is only needed to redraw the ER diagram (optional)
+- PostgreSQL 16 or newer (tested with the PostgreSQL version of Fedora; psql, pg_dump and pg_restore needed)
+- Python 3.10 or newer (tested with 3.14.10)
+- psycopg 3 (tested with 3.3.11): pip install -r requirements.txt
 
 ## How to run from an empty database
-
-1. Create the database:
-
-       createdb market_price_monitor
-
-2. Create the tables:
-
-       psql -d market_price_monitor -f sql/schema.sql
-
-   Warning: schema.sql starts with DROP TABLE lines. Run it only on an empty or
-   test database, because it deletes existing data.
-
-3. Copy the two course CSV files into the data/ folder. They are not stored in
-   this repository. Their SHA-256 checksums are in Data_Source.txt and the import
-   checks them.
-
-   - data/wfp_food_prices_eth.csv
-   - data/wfp_markets_eth.csv
-
-4. Put the database settings in a file named .env in the project folder. It is
-   ignored by Git and must never be committed. The application uses the standard
-   PostgreSQL variables:
-
-       PGHOST=localhost
-       PGPORT=5432
-       PGDATABASE=market_price_monitor
-       PGUSER=your_user
-       PGPASSWORD=your_password
-
-5. Run the import (loads markets, commodities and prices, then refreshes the
-   materialized view):
-
-       python python/import_data.py
-
-6. Create the reports, the review workflow and the permissions:
-
-       psql -d market_price_monitor -f sql/reports.sql
-       psql -d market_price_monitor -f sql/review_workflow.sql
-       psql -d market_price_monitor -f sql/permissions.sql
-
-7. Start the command line application:
-
-       python python/main.py
-
+1. Create the environment and install the driver:
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+2. Create the database:
+   createdb market_price_monitor
+3. Copy the two course CSV files into data/ (not committed). The import checks their SHA-256 checksums.
+4. cp .env.example .env and edit it. Leave PGHOST out to use the local socket.
+5. Create the tables (this drops existing tables, use an empty database):
+   psql -d market_price_monitor -f sql/schema.sql
+6. Import:
+   python python/import_data.py
+7. Create the reports, the review workflow and the roles, in this order:
+   psql -d market_price_monitor -f sql/reports.sql
+   psql -d market_price_monitor -f sql/report1_price_history.sql
+   psql -d market_price_monitor -f sql/workflow.sql
+   psql -d market_price_monitor -v analyst_pw=... -v reviewer_pw=... -v importer_pw=... -f sql/01_roles.sql
+   psql -d market_price_monitor -f sql/02_monthly_view.sql
+8. Start the application:
+   python python/cli.py
+   
 ## What each part does
 
 ### Database design and constraints (Ribka)
