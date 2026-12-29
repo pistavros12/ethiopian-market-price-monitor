@@ -1,0 +1,12 @@
+== mpm_cleantest
+market|328
+commodity|97
+price_observation|66126
+review_case|1
+review_audit|2
+== mpm_cleantest_restore
+market|328
+commodity|97
+price_observation|66126
+review_case|1
+review_audit|2

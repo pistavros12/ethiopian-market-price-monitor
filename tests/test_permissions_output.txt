@@ -1,0 +1,38 @@
+BEGIN
+CREATE FUNCTION
+                                             must_fail                                             
+---------------------------------------------------------------------------------------------------
+ PASS: analyst_role blocked: INSERT INTO review_case (observation_id, open_reason) VALUES (1, 'x')
+(1 row)
+
+                               must_fail                                
+------------------------------------------------------------------------
+ PASS: analyst_role blocked: UPDATE review_case SET status = 'resolved'
+(1 row)
+
+                              must_fail                              
+---------------------------------------------------------------------
+ PASS: reviewer_role blocked: UPDATE price_observation SET price = 1
+(1 row)
+
+                         must_fail                          
+------------------------------------------------------------
+ PASS: reviewer_role blocked: DELETE FROM price_observation
+(1 row)
+
+                                 must_fail                                 
+---------------------------------------------------------------------------
+ PASS: reviewer_role blocked: UPDATE review_audit SET reviewer = 'someone'
+(1 row)
+
+                       must_fail                       
+-------------------------------------------------------
+ PASS: reviewer_role blocked: DELETE FROM review_audit
+(1 row)
+
+                      must_fail                       
+------------------------------------------------------
+ PASS: importer_role blocked: DELETE FROM review_case
+(1 row)
+
+ROLLBACK

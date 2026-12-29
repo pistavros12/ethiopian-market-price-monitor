@@ -1,0 +1,29 @@
+[A]  case_id | status 
+[A] ---------+--------
+[A]        2 | open
+[A] (1 row)
+[A] 
+[A]  pg_sleep 
+[A] ----------
+[A]  
+[A] (1 row)
+[A] 
+[B]  case_id |  status  
+[B] ---------+----------
+[B]        2 | resolved
+[B] (1 row)
+[B] 
+[B] ERROR:  This case is already resolved
+[B] CONTEXT:  PL/pgSQL function check_review_case() line 4 at RAISE
+--- final state: expect one resolution (Keep) and one 'resolved' audit row ---
+ case_id |  status  | decision | resolution_reason 
+---------+----------+----------+-------------------
+       2 | resolved | Keep     | Session A
+(1 row)
+
+  action  | old_status | new_status | decision 
+----------+------------+------------+----------
+ opened   |            | open       | 
+ resolved | open       | resolved   | Keep
+(2 rows)
+

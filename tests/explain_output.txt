@@ -1,0 +1,81 @@
+BEGIN
+DROP INDEX
+ANALYZE
+PREPARE
+--- BEFORE INDEX ---
+                                                                                                                                       QUERY PLAN                                                                                                                                        
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=392.42..392.43 rows=3 width=17) (actual time=0.475..0.479 rows=24.00 loops=1)
+   Sort Key: m.market_name, p.obs_date
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=125
+   InitPlan 1
+     ->  Seq Scan on commodity  (cost=0.00..2.20 rows=1 width=4) (actual time=0.017..0.024 rows=1.00 loops=1)
+           Filter: (commodity_name = 'Teff (white)'::text)
+           Rows Removed by Filter: 96
+           Buffers: shared hit=1
+   ->  Hash Join  (cost=11.78..390.20 rows=3 width=17) (actual time=0.233..0.451 rows=24.00 loops=1)
+         Hash Cond: (p.market_id = m.market_id)
+         Buffers: shared hit=125
+         ->  Index Scan using uq_observation on price_observation p  (cost=0.42..378.84 rows=3 width=13) (actual time=0.089..0.298 rows=24.00 loops=1)
+               Index Cond: ((obs_date >= '2025-01-01'::date) AND (obs_date < '2026-01-01'::date) AND (market_id = ANY ('{475,483}'::integer[])) AND (commodity_id = (InitPlan 1).col1) AND (priceflag = 'actual'::text) AND (pricetype = 'Retail'::text) AND (currency = 'ETB'::bpchar))
+               Filter: (NOT is_test)
+               Index Searches: 23
+               Buffers: shared hit=121
+         ->  Hash  (cost=7.27..7.27 rows=327 width=12) (actual time=0.138..0.139 rows=328.00 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 23kB
+               Buffers: shared hit=4
+               ->  Seq Scan on market m  (cost=0.00..7.27 rows=327 width=12) (actual time=0.007..0.056 rows=328.00 loops=1)
+                     Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=200 dirtied=1
+ Planning Time: 1.031 ms
+ Execution Time: 0.527 ms
+(26 rows)
+
+SELECT 24
+CREATE INDEX
+ANALYZE
+--- AFTER INDEX ---
+                                                                                             QUERY PLAN                                                                                             
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=32.00..32.01 rows=3 width=17) (actual time=0.237..0.241 rows=24.00 loops=1)
+   Sort Key: m.market_name, p.obs_date
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=31 read=4
+   InitPlan 1
+     ->  Seq Scan on commodity  (cost=0.00..2.20 rows=1 width=4) (actual time=0.010..0.017 rows=1.00 loops=1)
+           Filter: (commodity_name = 'Teff (white)'::text)
+           Rows Removed by Filter: 96
+           Buffers: shared hit=1
+   ->  Hash Join  (cost=20.43..29.77 rows=3 width=17) (actual time=0.147..0.214 rows=24.00 loops=1)
+         Hash Cond: (m.market_id = p.market_id)
+         Buffers: shared hit=31 read=4
+         ->  Seq Scan on market m  (cost=0.00..7.27 rows=327 width=12) (actual time=0.011..0.040 rows=328.00 loops=1)
+               Buffers: shared hit=4
+         ->  Hash  (cost=20.39..20.39 rows=3 width=13) (actual time=0.126..0.127 rows=24.00 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 10kB
+               Buffers: shared hit=27 read=4
+               ->  Bitmap Heap Scan on price_observation p  (cost=8.87..20.39 rows=3 width=13) (actual time=0.087..0.118 rows=24.00 loops=1)
+                     Recheck Cond: ((commodity_id = (InitPlan 1).col1) AND (market_id = ANY ('{475,483}'::integer[])) AND (obs_date >= '2025-01-01'::date) AND (obs_date < '2026-01-01'::date))
+                     Filter: ((NOT is_test) AND (pricetype = 'Retail'::text) AND (currency = 'ETB'::bpchar) AND (priceflag = 'actual'::text))
+                     Heap Blocks: exact=24
+                     Buffers: shared hit=27 read=4
+                     ->  Bitmap Index Scan on ix_obs_series  (cost=0.00..8.87 rows=3 width=0) (actual time=0.072..0.072 rows=24.00 loops=1)
+                           Index Cond: ((commodity_id = (InitPlan 1).col1) AND (market_id = ANY ('{475,483}'::integer[])) AND (obs_date >= '2025-01-01'::date) AND (obs_date < '2026-01-01'::date))
+                           Index Searches: 2
+                           Buffers: shared hit=3 read=4
+ Planning:
+   Buffers: shared hit=61 read=1
+ Planning Time: 0.688 ms
+ Execution Time: 0.277 ms
+(30 rows)
+
+SELECT 24
+--- rows that differ (must be 0) ---
+ count 
+-------
+     0
+(1 row)
+
+ROLLBACK

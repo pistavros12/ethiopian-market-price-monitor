@@ -1,0 +1,11 @@
+ case_id | observation_id |  status  | priority | decision | resolved_by 
+---------+----------------+----------+----------+----------+-------------
+       5 |          48879 | resolved | high     | Keep     | rebecca
+(1 row)
+
+  action  | old_status | new_status | decision | reviewer 
+----------+------------+------------+----------+----------
+ opened   |            | open       |          | rebecca
+ resolved | open       | resolved   | Keep     | rebecca
+(2 rows)
+

@@ -1,0 +1,15 @@
+BEGIN
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+UPDATE 1
+  action  | old_status | new_status | decision | reviewer 
+----------+------------+------------+----------+----------
+ opened   |            | open       |          | rebecca
+ resolved | open       | resolved   | Keep     | rebecca
+(2 rows)
+
+psql:tests/test_workflow.sql:31: ERROR:  This case is already resolved
+CONTEXT:  PL/pgSQL function check_review_case() line 4 at RAISE
+ROLLBACK

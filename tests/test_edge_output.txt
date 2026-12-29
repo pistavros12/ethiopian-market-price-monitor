@@ -1,0 +1,11 @@
+BEGIN
+INSERT 0 1
+INSERT 0 1
+INSERT 0 6
+   month    | price  | average 
+------------+--------+---------
+ 2025-03-01 | 300.00 |  200.00
+ 2025-07-01 | 700.00 |  600.00
+(2 rows)
+
+ROLLBACK

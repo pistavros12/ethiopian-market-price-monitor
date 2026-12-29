@@ -1,0 +1,2 @@
+NOTICE:  database "mpm_cleantest_restore" does not exist, skipping
+PASS: restored database matches

@@ -1,0 +1,38 @@
+BEGIN
+CREATE SCHEMA
+SET
+psql:sql/schema.sql:8: NOTICE:  table "review_audit" does not exist, skipping
+DROP TABLE
+psql:sql/schema.sql:9: NOTICE:  table "review_case" does not exist, skipping
+DROP TABLE
+psql:sql/schema.sql:10: NOTICE:  table "price_observation" does not exist, skipping
+DROP TABLE
+psql:sql/schema.sql:11: NOTICE:  table "import_reject" does not exist, skipping
+DROP TABLE
+psql:sql/schema.sql:12: NOTICE:  table "import_run" does not exist, skipping
+DROP TABLE
+psql:sql/schema.sql:13: NOTICE:  table "commodity" does not exist, skipping
+DROP TABLE
+psql:sql/schema.sql:14: NOTICE:  table "market" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE VIEW
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+INSERT 0 2
+INSERT 0 1
+INSERT 0 10
+psql:tests/test_reports.sql:51: NOTICE:  All report tests passed
+DO
+ROLLBACK
