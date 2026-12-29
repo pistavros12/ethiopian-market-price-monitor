@@ -1,0 +1,13 @@
+test_course_csv_checksums_match_data_source (__main__.ImportAndCliTests.test_course_csv_checksums_match_data_source)
+Both course CSV files match the SHA-256 values in Data_Source.txt. ... ok
+test_import_rejects_duplicate_and_invalid_and_stores_nulls (__main__.ImportAndCliTests.test_import_rejects_duplicate_and_invalid_and_stores_nulls)
+Import stores empty optional fields as NULL and logs duplicate/invalid rows. ... ok
+test_report1_queue_tracing_and_sql_injection_safety (__main__.ImportAndCliTests.test_report1_queue_tracing_and_sql_injection_safety)
+Verify Report 1 missing months, review queue ordering, tracing, and bound params. ... ok
+test_second_import_preserves_observations_and_review_history (__main__.ImportAndCliTests.test_second_import_preserves_observations_and_review_history)
+Re-importing the same snapshot skips existing rows and keeps review history. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.440s
+
+OK

@@ -1,0 +1,21 @@
+BEGIN
+INSERT 0 1
+INSERT 0 1
+ cases_before_failure 
+----------------------
+                    1
+(1 row)
+
+psql:tests/test_rollback.sql:20: ERROR:  new row for relation "review_case" violates check constraint "ck_decision"
+DETAIL:  Failing row contains (4, 66134, resolved, normal, Rollback test, rebecca, 2026-12-24 16:21:47.494565+03, Delete, Force a failure, rebecca, 2026-12-24 16:21:47.494565+03).
+ROLLBACK
+ saved_cases 
+-------------
+           0
+(1 row)
+
+ saved_observations 
+--------------------
+                  0
+(1 row)
+
